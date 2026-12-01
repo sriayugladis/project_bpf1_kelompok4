@@ -2,11 +2,22 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['judul', 'pertemuan', 'level', 'link'])]
 class Modul extends Model
 {
-    protected $table = 'moduls';
+    protected $fillable = [
+        'pelatihan_id',
+        'pertemuan',
+        'judul',
+        'deskripsi',
+        'isi',
+        'level',
+        'link',
+    ];
+
+    public function pelatihan()
+    {
+        return $this->belongsTo(Pelatihan::class);
+    }
 }

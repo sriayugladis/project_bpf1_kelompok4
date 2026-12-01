@@ -10,12 +10,14 @@ return new class extends Migration
     {
         Schema::create('pendaftarans', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('pelatihan_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('pelatihan_id')->constrained('pelatihans')->onDelete('cascade');
             $table->string('nama');
             $table->string('nim');
-            $table->string('kelas');
+            $table->string('kelas')->nullable();
+            $table->string('no_hp')->nullable();
+            $table->string('status')->default('menunggu'); // menunggu / diterima / ditolak
             $table->timestamps();
-            $table->unique(['pelatihan_id', 'nim']);
         });
     }
 

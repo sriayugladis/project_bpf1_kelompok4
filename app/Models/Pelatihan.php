@@ -2,16 +2,30 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['judul', 'tanggal', 'tempat', 'kuota'])]
 class Pelatihan extends Model
 {
-    protected $casts = ['tanggal' => 'date'];
+    protected $fillable = [
+        'judul',
+        'deskripsi',
+        'tanggal',
+        'tempat',
+        'kuota',
+        'status',
+    ];
+
+    protected $casts = [
+        'tanggal' => 'date',
+    ];
+
+    public function moduls()
+    {
+        return $this->hasMany(Modul::class);
+    }
 
     public function pendaftarans()
     {
         return $this->hasMany(Pendaftaran::class);
     }
-}
+};

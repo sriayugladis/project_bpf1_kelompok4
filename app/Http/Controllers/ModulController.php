@@ -11,10 +11,18 @@ class ModulController extends Controller
     {
         $level = $request->query('level');
 
-        return view('modul', [
-            'moduls' => Modul::when($level, fn ($q) => $q->where('level', $level))
-                            ->orderBy('pertemuan')->get(),
-            'level'  => $level,
-        ]);
+        if (!in_array($level, ['dasar', 'menengah', 'lanjut'])) {
+            $level = null;
+        }
+
+        $moduls = Modul::when($level, fn ($q) => $q->where('level', $level))
+            ->orderBy('pertemuan')
+            ->get();
+
+        return view('modul', compact('moduls', 'level'));
     }
-}
+    public function show(Modul $modul)
+    {
+        return view('modul-detail', compact('modul'));
+    }
+};

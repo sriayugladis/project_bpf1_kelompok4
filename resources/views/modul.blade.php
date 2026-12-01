@@ -22,7 +22,7 @@
             <td>{{ $m->pertemuan }}</td>
             <td>{{ $m->judul }}</td>
             <td><span class="badge">{{ $m->level }}</span></td>
-            <td>@if ($m->link) <a href="{{ $m->link }}" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">Buka modul</a> @else - @endif</td>
+            <td><a href="{{ route('modul.show', $m) }}" style="color:var(--blue);font-weight:600">Buka modul</a></td>
           </tr>
         @empty
           <tr><td colspan="4" style="text-align:center;color:var(--muted)">Belum ada modul untuk level ini.</td></tr>

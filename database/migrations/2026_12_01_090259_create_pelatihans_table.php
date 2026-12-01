@@ -8,18 +8,20 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('moduls', function (Blueprint $table) {
+        Schema::create('pelatihans', function (Blueprint $table) {
             $table->id();
             $table->string('judul');
-            $table->unsignedInteger('pertemuan');
-            $table->enum('level', ['dasar', 'menengah', 'lanjut']);
-            $table->string('link')->nullable();
+            $table->text('deskripsi')->nullable();
+            $table->date('tanggal');
+            $table->string('tempat')->nullable();
+            $table->integer('kuota')->default(30);
+            $table->string('status')->default('buka'); // buka / tutup
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('moduls');
+        Schema::dropIfExists('pelatihans');
     }
 };
