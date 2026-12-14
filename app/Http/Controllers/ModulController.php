@@ -21,8 +21,13 @@ class ModulController extends Controller
 
         return view('modul', compact('moduls', 'level'));
     }
+
     public function show(Modul $modul)
     {
+        $modul->load('pelatihan');
+
         return view('modul-detail', compact('modul'));
     }
-};
+}
+
+
